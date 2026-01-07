@@ -1,0 +1,358 @@
+/*#region ----------------- General */
+body {
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #fff;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+
+h6,
+h5,
+h4,
+h3,
+h2,
+h1 {
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    line-height: 2;
+}
+
+h1 {
+    font-size: calc(1.375rem + 1.5vw);
+}
+
+@media (min-width: 1200px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+}
+
+h2 {
+    font-size: calc(1.325rem + 0.9vw);
+}
+
+@media (min-width: 1200px) {
+    h2 {
+        font-size: 2rem;
+    }
+}
+
+h3 {
+    font-size: calc(1.3rem + 0.6vw);
+}
+
+@media (min-width: 1200px) {
+    h3 {
+        font-size: 1.75rem;
+    }
+}
+
+h4 {
+    font-size: calc(1.275rem + 0.3vw);
+}
+
+@media (min-width: 1200px) {
+    h4 {
+        font-size: 1.5rem;
+    }
+}
+
+h5 {
+    font-size: 1.25rem;
+}
+
+h6 {
+    font-size: 1rem;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+menu,
+nav,
+section {
+    display: block;
+}
+
+nav ul {
+    list-style: none;
+}
+
+a {
+    margin: 0;
+    padding: 0;
+    font-size: 100%;
+    vertical-align: baseline;
+    background: transparent;
+}
+
+table {
+    border-collapse: collapse;
+    border-spacing: 0;
+}
+
+hr {
+    display: block;
+    height: 1px;
+    border: 0;
+    border-top: 1px solid #cccccc;
+    margin: 1em 0;
+    padding: 0;
+}
+
+input,
+select {
+    vertical-align: middle;
+}
+
+img,
+svg {
+    vertical-align: middle;
+}
+
+label {
+    display: inline-block;
+}
+
+b,
+strong {
+    font-weight: bolder;
+}
+
+/*#endregion -------------- General */
+/*#region ----------------- Certificate */
+.certificate-wrapper {
+    width: 100%;
+    height: 100%;
+    background-color: white;
+}
+
+.certificate-content {
+    width: 100%;
+    height: 100%;
+}
+
+.certificate-inner {
+    background-color: #f7f2f0;
+    width: 210mm;
+    height: 297mm;
+    position: relative;
+    margin: 0 auto;
+}
+
+.certificate-inner .crt-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 40px 30px 40px;
+}
+
+.certificate-inner .crt-header .logo {
+    width: 160px;
+}
+
+.certificate-inner .crt-header .logo img {
+    width: 100%;
+}
+
+.certificate-inner .crt-header .header-date {
+    padding-left: 20px;
+}
+
+.certificate-inner .crt-header .header-date ul {
+    padding: 0;
+    margin: 0;
+    list-style: none !important;
+}
+
+.certificate-inner .crt-header .header-date ul li {
+    font-size: 13px;
+    margin: 5px 0;
+    display: flex;
+}
+
+.certificate-inner .crt-header .header-date ul .name {
+    font-weight: 700;
+    min-width: 55px;
+    text-align: center;
+    background: linear-gradient(90deg, #da5426, #f58233);
+    border-radius: 30px 0 0 30px;
+    color: white;
+}
+
+.certificate-inner .crt-header .header-date ul .desc {
+    font-weight: 600;
+    border-radius: 0 5px 5px 0;
+    background-color: white;
+    border: 1px solid #d7d1ce;
+    border-left: none;
+    min-width: 80px;
+    text-align: center;
+}
+
+.certificate-inner .crt-header .header-date ul span {
+    padding: 4px;
+    display: inline-block;
+}
+
+.certificate-inner .crt-header .header-date h6 {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: black;
+}
+
+.certificate-inner .crt-body {
+    position: relative;
+    padding: 10px 50px 10px 50px!important;
+}
+
+.certificate-inner .description {
+    text-align: left;
+}
+
+.certificate-inner .description p {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.certificate-inner .description ul {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0 0;
+}
+
+.certificate-inner .description ul li {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.certificate-inner .sign-content {
+    margin-top: 20px;
+    text-align: center;
+    width: 250px;
+    margin-left: auto;
+    margin-right: 50px;
+}
+
+.certificate-inner .sign-content p {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.certificate-inner .sign-content h6 {
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.certificate-inner .sign-content .image {
+    width: 250px;
+    margin-top: 20px;
+}
+
+.certificate-inner .sign-content .image img {
+    width: 100%;
+}
+
+.certificate-inner .address-info {
+    position: relative;
+    left: 0;
+    right: 0;
+    width: 210mm;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin: auto;
+}
+
+.certificate-inner .address-info .address-item {
+    flex: 0 0 33.33%;
+    width: 33.33%;
+    text-align: center;
+    position: relative;
+}
+
+.certificate-inner .address-info .address-item::before {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 20px;
+    background: linear-gradient(180deg, #f7f2f0 0%, #d7d1ce 50%, #f7f2f0 100%);
+    width: 2px;
+    height: 80px;
+}
+
+.certificate-inner .address-info .address-item:last-child::before {
+    display: none;
+}
+
+.certificate-inner .address-info .address-item h6 {
+    color: #e17e3d;
+    font-weight: 800;
+}
+
+.certificate-inner .address-info .address-item ul {
+    margin: 0;
+    padding: 0 20px 20px 20px;
+    list-style: none;
+}
+
+.certificate-inner .address-info .address-item ul li {
+    white-space: wrap;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.teble-certificate {
+    width: 100%;
+    text-align: center;
+    border: 1px solid #d7d1ce;
+}
+
+.teble-certificate thead {
+    background-color: #c3c3c3;
+}
+
+.teble-certificate th,
+.teble-certificate td {
+    border: 1px solid #101010;
+    padding: 5px;
+}
+
+#btn-print {
+    background-color: #e17e3d;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    position: absolute;
+    right: 60px;
+    top: 40px;
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    font-family: IRANYEKAN;
+}
+
+/*#endregion -------------- Certificate */
+.sharped {
+    font-size: 15px;
+    text-decoration: underline;
+}

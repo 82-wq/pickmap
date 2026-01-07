@@ -1,0 +1,3847 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "End Point API Documantation",
+        "contact": {
+            "email": "aliunity751@gmail.com"
+        },
+        "version": "3.0"
+    },
+    "servers": [
+        {
+            "url": "http://localhost:8000"
+        },
+        {
+            "url": "https://visapickmap.com"
+        },
+        {
+            "url": "https://new.visapickmap.com"
+        },
+        {
+            "url": "/api"
+        }
+    ],
+    "paths": {
+        "/api/v3/address": {
+            "get": {
+                "tags": [
+                    "address",
+                    "all"
+                ],
+                "summary": "دریافت لیست آدرس ها کاربر",
+                "operationId": "c7602586e66d0dfcdd4ebe4f0f943ae5",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "آیدی خود کاربر یا یکی از اعضای خانوادش",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 546
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get address list"
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "address",
+                    "all"
+                ],
+                "summary": "ذخیره آدرس کاربر بر اساس user_id",
+                "operationId": "6d5889d1afbe4ef909c69b5fabba58cf",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "آیدی خود کاربر یا یکی از اعضای خانوادش",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 546
+                    },
+                    {
+                        "name": "country_id",
+                        "in": "query",
+                        "description": "آیدی کشوز",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 103
+                    },
+                    {
+                        "name": "state_id",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 3945
+                    },
+                    {
+                        "name": "city_id",
+                        "in": "query",
+                        "description": "آیدی شهر",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 135129
+                    },
+                    {
+                        "name": "from_date",
+                        "in": "query",
+                        "description": "تاریخ شروع",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2021-06-12"
+                    },
+                    {
+                        "name": "to_date",
+                        "in": "query",
+                        "description": "تاریخ پایان",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2022-06-15"
+                    },
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 546
+                    },
+                    {
+                        "name": "zip_code",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 4567467689
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Address is Stored",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/address/{address_id}": {
+            "get": {
+                "tags": [
+                    "address",
+                    "all"
+                ],
+                "summary": "get to show single address",
+                "operationId": "a6d7a9eb19e22b13f90f90984c5a98fe",
+                "parameters": [
+                    {
+                        "name": "address_id",
+                        "in": "path",
+                        "description": "address id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 455
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get show address",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "address",
+                    "all"
+                ],
+                "summary": "update address by address_id",
+                "operationId": "fd79d3e7244098b81158651a94dc7428",
+                "parameters": [
+                    {
+                        "name": "address_id",
+                        "in": "path",
+                        "description": "address id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 455
+                    },
+                    {
+                        "name": "country_id",
+                        "in": "query",
+                        "description": "آیدی کشوز",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 103
+                    },
+                    {
+                        "name": "state_id",
+                        "in": "query",
+                        "description": "",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 3945
+                    },
+                    {
+                        "name": "city_id",
+                        "in": "query",
+                        "description": "آیدی شهر",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 135129
+                    },
+                    {
+                        "name": "from_date",
+                        "in": "query",
+                        "description": "تاریخ شروع",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2021-06-12"
+                    },
+                    {
+                        "name": "to_date",
+                        "in": "query",
+                        "description": "تاریخ پایان",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2022-06-15"
+                    },
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "zip_code",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 4567467689
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Address is Stored",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/apply": {
+            "get": {
+                "tags": [
+                    "apply",
+                    "all"
+                ],
+                "summary": "get apply list",
+                "operationId": "b5ea9995a131ae8cae417c52303066e9",
+                "responses": {
+                    "200": {
+                        "description": "get apply list"
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/apply/{apply_id}": {
+            "get": {
+                "tags": [
+                    "apply",
+                    "all"
+                ],
+                "summary": "show apply item",
+                "operationId": "03944bb0f935238dda688753e005887a",
+                "parameters": [
+                    {
+                        "name": "apply_id",
+                        "in": "path",
+                        "description": "valid apply id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 788
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show apply item"
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/apply-summery": {
+            "get": {
+                "tags": [
+                    "apply-summery",
+                    "all"
+                ],
+                "summary": "get apply summery list",
+                "operationId": "f15f8f9d0a10708651f24d3dc043948d",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "path",
+                        "description": "User id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get apply list"
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/australian-families": {
+            "get": {
+                "tags": [
+                    "user australian families",
+                    "all"
+                ],
+                "summary": "لیست اقوام کاربر در استرالیا",
+                "operationId": "0a1ce952b851ccacccc7b52a87cbf424",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "list australian families",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "user australian families",
+                    "all"
+                ],
+                "summary": "store australian families",
+                "operationId": "4abf072c6e6ce4ec8e6c39744ee494bd",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "relation",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "default": "mother",
+                            "enum": [
+                                "father",
+                                "mother",
+                                "brother",
+                                "sister",
+                                "grand_father",
+                                "grand_mother",
+                                "fathers_brother",
+                                "mothers_brother",
+                                "fathers_sister",
+                                "mothers_sister"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "first_name",
+                        "in": "query",
+                        "description": "max 191",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "مادر"
+                    },
+                    {
+                        "name": "last_name",
+                        "in": "query",
+                        "description": "max 191",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "زرآبادی"
+                    },
+                    {
+                        "name": "birth_date",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "example": "2008-10-20"
+                    },
+                    {
+                        "name": "birth_country_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "103"
+                    },
+                    {
+                        "name": "birth_state_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "3941"
+                    },
+                    {
+                        "name": "birth_city_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "134740"
+                    },
+                    {
+                        "name": "state_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "3909"
+                    },
+                    {
+                        "name": "city_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "3961"
+                    },
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "description": "max 500",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "آدرس در استرالیا"
+                    },
+                    {
+                        "name": "phone",
+                        "in": "query",
+                        "description": "max 20",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "34567307423"
+                    },
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "description": "max 191",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "email"
+                        },
+                        "example": "sample@gmail.com"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "store australian families is successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/australian-families/{australian_families_id}": {
+            "patch": {
+                "tags": [
+                    "user australian families",
+                    "all"
+                ],
+                "summary": "update australian families",
+                "operationId": "600d65021b81f0bbf390b0c48f6fda06",
+                "parameters": [
+                    {
+                        "name": "australian_families_id",
+                        "in": "path",
+                        "description": "valid australian_families_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 20
+                    },
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "relation",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "default": "mother",
+                            "enum": [
+                                "father",
+                                "mother",
+                                "brother",
+                                "sister",
+                                "grand_father",
+                                "grand_mother",
+                                "fathers_brother",
+                                "mothers_brother",
+                                "fathers_sister",
+                                "mothers_sister"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "first_name",
+                        "in": "query",
+                        "description": "max 191",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "مادر"
+                    },
+                    {
+                        "name": "last_name",
+                        "in": "query",
+                        "description": "max 191",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "زرآبادی"
+                    },
+                    {
+                        "name": "birth_date",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "example": "2008-10-20"
+                    },
+                    {
+                        "name": "birth_country_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "103"
+                    },
+                    {
+                        "name": "birth_state_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "3941"
+                    },
+                    {
+                        "name": "birth_city_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "134740"
+                    },
+                    {
+                        "name": "state_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "3909"
+                    },
+                    {
+                        "name": "city_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "3961"
+                    },
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "description": "max 500",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "آدرس در استرالیا"
+                    },
+                    {
+                        "name": "phone",
+                        "in": "query",
+                        "description": "max 20",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "34567307423"
+                    },
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "description": "max 191",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "email"
+                        },
+                        "example": "sample@gmail.com"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "update australian families is successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/australian-families/{australianـfamilies_id}": {
+            "get": {
+                "tags": [
+                    "user australian families",
+                    "all"
+                ],
+                "summary": "مشاهده جزییات اقوام کاربر",
+                "operationId": "d4ed88935da244834bca9b58cb754ff9",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "australianـfamilies_id",
+                        "in": "path",
+                        "description": "valid australianـfamilies_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 21
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show australian families",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/bell": {
+            "get": {
+                "tags": [
+                    "bell",
+                    "all"
+                ],
+                "summary": "get list of bells",
+                "operationId": "c376c422878f1c548ead4e0e178e02b2",
+                "responses": {
+                    "200": {
+                        "description": "get bells list",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/bell/{bell_id}": {
+            "get": {
+                "tags": [
+                    "bell",
+                    "all"
+                ],
+                "summary": "show list of bells",
+                "operationId": "13cf69e860ce1e9e26051b5e0d38b381",
+                "parameters": [
+                    {
+                        "name": "bell_id",
+                        "in": "path",
+                        "description": "valid bell_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 7758
+                    },
+                    {
+                        "name": "is_read",
+                        "in": "query",
+                        "description": "when is_read id equal 1 update is_read to 1",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 1
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get bells list",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/chat": {
+            "get": {
+                "tags": [
+                    "chat",
+                    "all"
+                ],
+                "summary": "show list of chats",
+                "operationId": "0855c83fa99a58bea2833977b9061163",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "the page numner",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 1
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get chats list",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "chat",
+                    "all"
+                ],
+                "summary": "store chat",
+                "description": "\r\n     *      If the type value is equal to imgae, the content value is attached to the end of the url, and if file\r\n            The file sent will be given priority\r\n          ",
+                "operationId": "88a6d8eaa21db849103f32ac1914cb86",
+                "parameters": [
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "sending content type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "default": "text",
+                            "enum": [
+                                "text",
+                                "image"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "content",
+                        "in": "query",
+                        "description": "the content text",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "properties": {
+                                    "image": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "format": "binary"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "store chat is successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/citizenship": {
+            "get": {
+                "tags": [
+                    "citizenship",
+                    "all"
+                ],
+                "summary": "لیست سابقه شهروندی کاربر یا اعضای خانواده کاربر",
+                "operationId": "200f27f41744bd043989cca64acfec0c",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id or currnet user relations",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "citizenship",
+                                "pr"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "list citizenship",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "citizenship",
+                    "all"
+                ],
+                "summary": "store citizenship",
+                "operationId": "fe1250690eda24c7513c979af4e64da2",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "country_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 51
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "default": "citizenship",
+                            "enum": [
+                                "citizenship",
+                                "pr"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "start_date",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "example": "2012-06-12"
+                    },
+                    {
+                        "name": "end_date",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "example": "2012-06-19"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "store citizenship successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/citizenship/{citizenship_id}": {
+            "get": {
+                "tags": [
+                    "citizenship",
+                    "all"
+                ],
+                "summary": "show single citizenship by id",
+                "operationId": "5059110335b04fbaf7c1380e32db8413",
+                "parameters": [
+                    {
+                        "name": "citizenship_id",
+                        "in": "path",
+                        "description": "valid citizenship_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show citizenship",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "delete": {
+                "tags": [
+                    "citizenship",
+                    "all"
+                ],
+                "summary": "Delete single citizenship by id",
+                "operationId": "65cb6fc47577fc38bc0065ec287030c1",
+                "parameters": [
+                    {
+                        "name": "citizenship_id",
+                        "in": "path",
+                        "description": "valid citizenship_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "delete citizenship",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "citizenship",
+                    "all"
+                ],
+                "summary": "update citizenship",
+                "operationId": "0258534af0ae5f228327eef8eeb1f427",
+                "parameters": [
+                    {
+                        "name": "citizenship_id",
+                        "in": "path",
+                        "description": "valid citizenship_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 4
+                    },
+                    {
+                        "name": "country_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 29
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "default": "citizenship",
+                            "enum": [
+                                "citizenship",
+                                "pr"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "start_date",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "example": "2014-06-12"
+                    },
+                    {
+                        "name": "end_date",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
+                        "example": "2017-07-19"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "update citizenship successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/country/{country_id}/state/{state_id}/city": {
+            "get": {
+                "tags": [
+                    "main",
+                    "all"
+                ],
+                "description": "لیست شهر ها",
+                "operationId": "95a079e88a2f0ff15c42eae53e400032",
+                "parameters": [
+                    {
+                        "name": "country_id",
+                        "in": "path",
+                        "description": "valid country_id ",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 50
+                    },
+                    {
+                        "name": "state_id",
+                        "in": "path",
+                        "description": "valid state_id ",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/country": {
+            "get": {
+                "tags": [
+                    "main",
+                    "all"
+                ],
+                "description": "لیست کشور ها",
+                "operationId": "990ab8be5ca1fcbe0f1530a515bc3147",
+                "responses": {
+                    "200": {
+                        "description": "get response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/educations": {
+            "get": {
+                "tags": [
+                    "educations",
+                    "all"
+                ],
+                "summary": "list educations",
+                "operationId": "a22d05d7bfaf996620b31020978b3922",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "list educations",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "educations",
+                    "all"
+                ],
+                "summary": "list educations",
+                "operationId": "2709a41a5ef9a718b49a00812796b708",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "required|in:primary_school,first_high_school,diploma,pre-college,associate,bachelor,master,phd,other_certificates",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "other_certificates"
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "description": "valid name ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "شهید قدوسی"
+                    },
+                    {
+                        "name": "country_id",
+                        "in": "query",
+                        "description": "valid country_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 6
+                    },
+                    {
+                        "name": "state_id",
+                        "in": "query",
+                        "description": "valid state_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 488
+                    },
+                    {
+                        "name": "city_id",
+                        "in": "query",
+                        "description": "valid city_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 1
+                    },
+                    {
+                        "name": "from_date",
+                        "in": "query",
+                        "description": "valid from_date",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2008-11-10"
+                    },
+                    {
+                        "name": "to_date",
+                        "in": "query",
+                        "description": "valid to_date",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2009-11-10"
+                    },
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "description": "valid address ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "address..."
+                    },
+                    {
+                        "name": "average",
+                        "in": "query",
+                        "description": "nullable|numeric|required_if:type,diploma,pre-college,associate,bachelor,master,phd|exclude_if:type,primary_school,first_high_school",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 12
+                    },
+                    {
+                        "name": "field",
+                        "in": "query",
+                        "description": "max:255|required_if:type,diploma,pre-college,associate,bachelor,master,phd|exclude_if:type,primary_school,first_high_school",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "ریاضی و فیزیک"
+                    },
+                    {
+                        "name": "is_until_now",
+                        "in": "query",
+                        "description": "valid is_until_now ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 1
+                    },
+                    {
+                        "name": "campus_name",
+                        "in": "query",
+                        "description": "required_if:type,master,phd|max:127",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "sample text..."
+                    },
+                    {
+                        "name": "degree_type",
+                        "in": "query",
+                        "description": "required_if:type,associate,bachelor,master,phd,other_certificates|in:part_time,full_time",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "full_time"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "list educations",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/educations/{education_id}": {
+            "get": {
+                "tags": [
+                    "educations",
+                    "all"
+                ],
+                "summary": "show education",
+                "operationId": "f17cccf231c41766c91488b7598adebf",
+                "parameters": [
+                    {
+                        "name": "education_id",
+                        "in": "path",
+                        "description": "valid education_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 194
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show education",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "educations",
+                    "all"
+                ],
+                "summary": "list educations",
+                "operationId": "2af5f2041d6b5aa04531fd531a71d89b",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "education_id",
+                        "in": "path",
+                        "description": "valid education_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 844
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "required|in:primary_school,first_high_school,diploma,pre-college,associate,bachelor,master,phd,other_certificates",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "diploma"
+                    },
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "description": "valid name ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "شهید قدوسی"
+                    },
+                    {
+                        "name": "country_id",
+                        "in": "query",
+                        "description": "valid country_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 6
+                    },
+                    {
+                        "name": "state_id",
+                        "in": "query",
+                        "description": "valid state_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 488
+                    },
+                    {
+                        "name": "city_id",
+                        "in": "query",
+                        "description": "valid city_id ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 1
+                    },
+                    {
+                        "name": "from_date",
+                        "in": "query",
+                        "description": "valid from_date",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2008-11-10"
+                    },
+                    {
+                        "name": "to_date",
+                        "in": "query",
+                        "description": "valid to_date",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2009-11-10"
+                    },
+                    {
+                        "name": "address",
+                        "in": "query",
+                        "description": "valid address ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "address..."
+                    },
+                    {
+                        "name": "average",
+                        "in": "query",
+                        "description": "nullable|numeric|required_if:type,diploma,pre-college,associate,bachelor,master,phd|exclude_if:type,primary_school,first_high_school",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 12
+                    },
+                    {
+                        "name": "field",
+                        "in": "query",
+                        "description": "max:255|required_if:type,diploma,pre-college,associate,bachelor,master,phd|exclude_if:type,primary_school,first_high_school",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "ریاضی و فیزیک"
+                    },
+                    {
+                        "name": "is_until_now",
+                        "in": "query",
+                        "description": "valid is_until_now ",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 1
+                    },
+                    {
+                        "name": "campus_name",
+                        "in": "query",
+                        "description": "required_if:type,master,phd|max:127",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "sample text..."
+                    },
+                    {
+                        "name": "degree_type",
+                        "in": "query",
+                        "description": "required_if:type,associate,bachelor,master,phd,other_certificates|in:part_time,full_time",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "full_time"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "list educations",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/faq": {
+            "get": {
+                "tags": [
+                    "main",
+                    "all"
+                ],
+                "operationId": "1ac2f86e5098c96a3477bc938ac25e69",
+                "responses": {
+                    "200": {
+                        "description": "get response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/google-calendar/get-events": {
+            "get": {
+                "tags": [
+                    "main",
+                    "all"
+                ],
+                "operationId": "7cdbb9d3795298ac98319d3cee83da64",
+                "parameters": [
+                    {
+                        "name": "lang",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "fa"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/instagram-feed/get-post": {
+            "get": {
+                "tags": [
+                    "main",
+                    "all"
+                ],
+                "operationId": "5282be70cbe22acf7fc078bf375c68a6",
+                "responses": {
+                    "200": {
+                        "description": "get response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/installment": {
+            "get": {
+                "tags": [
+                    "installment",
+                    "all"
+                ],
+                "summary": "get list of installment",
+                "description": "get list of 'installment' BY 'apply_id'",
+                "operationId": "4b483c09988e837487b22edd0421b64c",
+                "parameters": [
+                    {
+                        "name": "apply_id",
+                        "in": "query",
+                        "description": "valid apply_id id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "data_type",
+                        "in": "query",
+                        "description": "valid data_type id in ( installment,borrow,assessment,thirdparty )",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "installment"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get installment list",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Content"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "installment",
+                    "all"
+                ],
+                "summary": "store installment_log",
+                "description": "",
+                "operationId": "74c792ee9338ac35cfcc1d26bacfe19c",
+                "parameters": [
+                    {
+                        "name": "installment_id",
+                        "in": "query",
+                        "description": "valid installment_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 1041
+                    },
+                    {
+                        "name": "description",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "description for admin"
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "properties": {
+                                    "image": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "format": "binary"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "update is successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/installment/{installment_id}": {
+            "get": {
+                "tags": [
+                    "installment",
+                    "all"
+                ],
+                "summary": "show list of installment and installment_log",
+                "description": "get details of 'installment' and 'installment_log' BY 'installment_id'",
+                "operationId": "62a2e2441910ef92aa7d9713c03735cf",
+                "parameters": [
+                    {
+                        "name": "installment_id",
+                        "in": "path",
+                        "description": "valid installment_id id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2888
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get installment and installment_log data",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Content"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/introduction": {
+            "get": {
+                "tags": [
+                    "introduction",
+                    "all"
+                ],
+                "summary": "get list of introdaction rewards",
+                "description": "THIS METHOD WILL BE RETURN AN ARRAY OF 'Introductions' BY 'apply_id'",
+                "operationId": "237b1f4aa75f394ca5edf96e34d46abb",
+                "parameters": [
+                    {
+                        "name": "apply_id",
+                        "in": "query",
+                        "description": "valid apply_id id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get introdaction_reward list"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "introduction",
+                    "all"
+                ],
+                "summary": "store referred for introdaction",
+                "operationId": "fd7b98f6e530930c8f73b205f98b5163",
+                "parameters": [
+                    {
+                        "name": "apply_id",
+                        "in": "query",
+                        "description": "valid apply_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "full_name",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "مهندس علیرضا صالحی"
+                    },
+                    {
+                        "name": "mobile",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "09190467144"
+                    },
+                    {
+                        "name": "description",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "description"
+                    },
+                    {
+                        "name": "referred_visa_name",
+                        "in": "query",
+                        "description": "name of person whant to take visa",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "مائده اسفندیاری"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Address is Stored",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/introduction/{introduction_id}": {
+            "patch": {
+                "tags": [
+                    "introduction",
+                    "all"
+                ],
+                "summary": "update introdaction for reward",
+                "description": "ثبت جایزه در صورتی که در ادمین تایید شده باشد\r\n    <br />\r\n    it's important in to the 'introductions' table 'status' be 'commission' and 'paid_status' be null\r\n     *     ",
+                "operationId": "bfeb53ad705be50526f5b90b849a9cd8",
+                "parameters": [
+                    {
+                        "name": "introduction_id",
+                        "in": "path",
+                        "description": "valid introduction_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 599
+                    },
+                    {
+                        "name": "introduction_reward_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "آیدی جایزه"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "update is successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/introduction_reward": {
+            "get": {
+                "tags": [
+                    "introduction",
+                    "all"
+                ],
+                "summary": "get all list of introdaction rewards",
+                "description": "get all introdaction rewards",
+                "operationId": "71a3cee9b581084d0629baf7a9f77dc5",
+                "responses": {
+                    "200": {
+                        "description": "get introdaction_reward list"
+                    }
+                },
+                "deprecated": true,
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/introduction_reward/{rewarded_visa_id}": {
+            "get": {
+                "tags": [
+                    "introduction",
+                    "all"
+                ],
+                "summary": "get list of introdaction rewards",
+                "description": "THIS METHOD WILL BE RETURN AN ARRAY OF 'introdaction_reward' BY 'rewarded_visas' ID",
+                "operationId": "70afdf49fc375b88b99c6951bddebbc5",
+                "parameters": [
+                    {
+                        "name": "rewarded_visa_id",
+                        "in": "path",
+                        "description": "valid rewarded_visa_id id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 3
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get introdaction_reward list"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/main": {
+            "get": {
+                "tags": [
+                    "main",
+                    "all"
+                ],
+                "description": "<p dir='rtl' >دریافت ورژن اندروید و IOS و تقویم روز</p>",
+                "operationId": "69ea308e25a39dcb6f38554c36ecd0d2",
+                "responses": {
+                    "200": {
+                        "description": "get response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/areas": {
+            "get": {
+                "tags": [
+                    "main",
+                    "all"
+                ],
+                "summary": "این ریکوئست خیلی سنگینه",
+                "description": "<font dir='rtl'  color='red'> لیست کشور ها به همراه شهر های آنها این Request بسیار سنگین است</font>",
+                "operationId": "50539476c66099b75913740c4a7a83e8",
+                "responses": {
+                    "200": {
+                        "description": "get response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/note": {
+            "get": {
+                "tags": [
+                    "note",
+                    "all"
+                ],
+                "summary": "get note list of apply",
+                "operationId": "97a62bf0ea05df191e4d1d47037c7bee",
+                "parameters": [
+                    {
+                        "name": "apply_id",
+                        "in": "query",
+                        "description": "apply id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get note list"
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/note/{note_id}": {
+            "patch": {
+                "tags": [
+                    "note",
+                    "all"
+                ],
+                "summary": "just update is_seen by note_id",
+                "description": "just update 'is_seen' by note_id",
+                "operationId": "46698544a30af79f49ec2d83d63e7484",
+                "parameters": [
+                    {
+                        "name": "note_id",
+                        "in": "path",
+                        "description": "note id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 139
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "is_seen is updated to 1 from 0",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/reservation": {
+            "get": {
+                "tags": [
+                    "reservation-5x",
+                    "all"
+                ],
+                "summary": "get list of reservation",
+                "description": "get list of 'reservations' BY 'apply_id'",
+                "operationId": "ebae3e9000db634fb4dc959d57a20f75",
+                "parameters": [
+                    {
+                        "name": "apply_id",
+                        "in": "query",
+                        "description": "valid apply_id id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get reservation list",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Content"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "reservation-5x",
+                    "all"
+                ],
+                "summary": "store reservation",
+                "description": "",
+                "operationId": "d6d64595fb81f71208f075c4d59c7ccd",
+                "parameters": [
+                    {
+                        "name": "session_id",
+                        "in": "query",
+                        "description": "valid reservation_session id as session_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 682
+                    },
+                    {
+                        "name": "participate",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 1
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "update is successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Content",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/reservation/{reservation_id}": {
+            "get": {
+                "tags": [
+                    "reservation-5x",
+                    "all"
+                ],
+                "summary": "show details of reservation",
+                "description": "show details of 'reservations' BY 'reservation_id'",
+                "operationId": "e9fa0b0cee5e12bfdee07fc1fcf0f238",
+                "parameters": [
+                    {
+                        "name": "reservation_id",
+                        "in": "path",
+                        "description": "valid reservation_id id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 6805
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show reservation item",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Unprocessable Content"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/country/{country_id}/state": {
+            "get": {
+                "tags": [
+                    "main",
+                    "all"
+                ],
+                "description": "لیست شهر ها",
+                "operationId": "e0cc35a33a904fc7e67ac90f699886d7",
+                "parameters": [
+                    {
+                        "name": "country_id",
+                        "in": "path",
+                        "description": "valid country_id ",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 50
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get response",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/structure": {
+            "get": {
+                "tags": [
+                    "structure",
+                    "all"
+                ],
+                "summary": "",
+                "operationId": "82b59bfea68755a04c006eb53233f9d1",
+                "parameters": [
+                    {
+                        "name": "apply_id",
+                        "in": "query",
+                        "description": "valid apply_id ",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "group_id",
+                        "in": "query",
+                        "description": "valid group_id ",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 4
+                    },
+                    {
+                        "name": "parent_id",
+                        "in": "query",
+                        "description": "valid parent_id ",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 0
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "list structures",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "structure",
+                    "all"
+                ],
+                "summary": "",
+                "operationId": "cebc6bb4dafb6d9b4a7aeb956b93b035",
+                "parameters": [
+                    {
+                        "name": "apply_id",
+                        "in": "query",
+                        "description": "valid apply_id ",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "group_id",
+                        "in": "query",
+                        "description": "valid group_id in apply_group table that has relation with user applies",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 4
+                    },
+                    {
+                        "name": "mission_id",
+                        "in": "query",
+                        "description": "<p dir='rtl'>\r\n    این  آیدی جدول structure هست\r\n    باید دقت شود که آیدی که در این جا وارد میشود ستون parrent_id آن مخالف عدد 0 باشد و group_id  آن برابر group_id ارسالی باشد\r\n    </p>",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "properties": {
+                                    "form[]": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "format": "binary"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "list structures",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/tickets": {
+            "get": {
+                "tags": [
+                    "tickets",
+                    "all"
+                ],
+                "summary": "Tickets list",
+                "operationId": "dd54cebfb0d49af0fa6970032954aab9",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Search by subject | ticket number",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "درخواست مشاوره"
+                    },
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "Filter list by user_id",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "apply_id",
+                        "in": "query",
+                        "description": "Filter list by apply_id",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 1266
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "Filter list by status",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 1266
+                    },
+                    {
+                        "name": "department",
+                        "in": "query",
+                        "description": "Filter list by department",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "executive"
+                    },
+                    {
+                        "name": "priority",
+                        "in": "query",
+                        "description": "Filter list by priority | Disable at now",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "waiting"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get Successfully"
+                    },
+                    "422": {
+                        "description": "Access denied"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "tickets",
+                    "post"
+                ],
+                "summary": "Store new ticket",
+                "operationId": "54104b5a7e2dbac5f31add141f63616d",
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "user_id",
+                                    "apply_id",
+                                    "subject",
+                                    "department",
+                                    "content"
+                                ],
+                                "properties": {
+                                    "user_id": {
+                                        "type": "number"
+                                    },
+                                    "apply_id": {
+                                        "type": "number"
+                                    },
+                                    "subject": {
+                                        "type": "text"
+                                    },
+                                    "department": {
+                                        "type": "text"
+                                    },
+                                    "content": {
+                                        "type": "text"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        },
+                        "application/json": {
+                            "schema": {}
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Address is Stored",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user-changes": {
+            "get": {
+                "tags": [
+                    "user changes",
+                    "all"
+                ],
+                "summary": "لیست تغییرات کاربر ماننده تغییرات شناسنامه ای",
+                "operationId": "8e9454f415edc22b79825ba877353ca8",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "get user change list",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "post": {
+                "tags": [
+                    "user changes",
+                    "all"
+                ],
+                "summary": "store user changes",
+                "operationId": "f503f21d23dcb0e00ed34e61f3ab7d2c",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "default": "first_name",
+                            "enum": [
+                                "first_name",
+                                "last_name",
+                                "birth_date"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "old",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "عباس"
+                    },
+                    {
+                        "name": "new",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "جعفر"
+                    },
+                    {
+                        "name": "change_at",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2022-01-05"
+                    },
+                    {
+                        "name": "description",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "توضیح کوتاه"
+                    },
+                    {
+                        "name": "updated_at",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2020-02-02"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "store user chnages is successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user-changes/{user_change_id}": {
+            "get": {
+                "tags": [
+                    "user changes",
+                    "all"
+                ],
+                "summary": "مشاهده تغییر براساس آیدی جدول",
+                "operationId": "9e81482bd19de8f30a6f315c8e2eb727",
+                "parameters": [
+                    {
+                        "name": "user_change_id",
+                        "in": "path",
+                        "description": "valid user_changes id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 31
+                    },
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show user change item",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            },
+            "patch": {
+                "tags": [
+                    "user changes",
+                    "all"
+                ],
+                "summary": "update user changes",
+                "operationId": "e0dac4511715fad27d97fe1b9e436a18",
+                "parameters": [
+                    {
+                        "name": "user_change_id",
+                        "in": "path",
+                        "description": "valid user_changes id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 31
+                    },
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "valid user_id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "default": "first_name",
+                            "enum": [
+                                "first_name",
+                                "last_name",
+                                "birth_date"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "old",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2عباس"
+                    },
+                    {
+                        "name": "new",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2جعفر"
+                    },
+                    {
+                        "name": "change_at",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2022-01-05"
+                    },
+                    {
+                        "name": "description",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "توضیح کوتاه"
+                    },
+                    {
+                        "name": "updated_at",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2020-02-02"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "update user chnages is successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user/login": {
+            "post": {
+                "tags": [
+                    "user",
+                    "all"
+                ],
+                "summary": "لاگین کاربر و در یافت توکن ورود",
+                "operationId": "b9690af64cc7609a9f236c79734e8830",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "mohammad@gmail.com"
+                    },
+                    {
+                        "name": "password",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "12345678"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "دریافت توکن"
+                    },
+                    "401": {
+                        "description": "اطلاعات ورود اشتباه است"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user/logout": {
+            "post": {
+                "tags": [
+                    "user",
+                    "all"
+                ],
+                "summary": "logout user",
+                "operationId": "4fddd34d74abee81ff2c78fdfc0883d9",
+                "responses": {
+                    "200": {
+                        "description": "logged out is successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user/info": {
+            "get": {
+                "tags": [
+                    "user",
+                    "all"
+                ],
+                "summary": "نمایش جزئیات کاربر",
+                "description": "show all user details",
+                "operationId": "8f6861250a9caa18ddd4d5522574a6b5",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "آیدی خود کاربر یا یکی از اعضای خانوادش",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show user details",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user/update": {
+            "post": {
+                "tags": [
+                    "user",
+                    "all"
+                ],
+                "summary": "بروز رسانی اطلاعات کاربر",
+                "description": "\n     *     All values ​​of type old_passport are forced if old_passport_is_active is equal to 1\n     *     ",
+                "operationId": "51f49a8fb974695cffa1669f20bdd229",
+                "parameters": [
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "description": "آیدی خود کاربر یا یکی از اعضای خانوادش",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "first_name",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "محمد"
+                    },
+                    {
+                        "name": "last_name",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "زرآبادی"
+                    },
+                    {
+                        "name": "en_first_name",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "mohammad"
+                    },
+                    {
+                        "name": "en_last_name",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "zarabadi"
+                    },
+                    {
+                        "name": "national_code",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "0018863493"
+                    },
+                    {
+                        "name": "passport_number",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "5648989"
+                    },
+                    {
+                        "name": "country_code",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "0098"
+                    },
+                    {
+                        "name": "mobile",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "9100433256"
+                    },
+                    {
+                        "name": "is_married",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "yes"
+                    },
+                    {
+                        "name": "partner_name",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "مریم حسینی"
+                    },
+                    {
+                        "name": "en_partner_name",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "maryam hosseini"
+                    },
+                    {
+                        "name": "children_number",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2"
+                    },
+                    {
+                        "name": "children_names",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "علی و حسن"
+                    },
+                    {
+                        "name": "old_passport_is_active",
+                        "in": "query",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "1"
+                    },
+                    {
+                        "name": "old_passport_country_id",
+                        "in": "query",
+                        "description": "if old_passport_is_active == 1 than required this parameter",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "30"
+                    },
+                    {
+                        "name": "old_passport_created_at",
+                        "in": "query",
+                        "description": "if old_passport_is_active == 1 than required this parameter",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2022-02-03"
+                    },
+                    {
+                        "name": "old_passport_expired_at",
+                        "in": "query",
+                        "description": "if old_passport_is_active == 1 than required this parameter",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "2022-02-06"
+                    },
+                    {
+                        "name": "old_passport_number",
+                        "in": "query",
+                        "description": "if old_passport_is_active == 1 than required this parameter",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "54546"
+                    },
+                    {
+                        "name": "old_passport_first_name",
+                        "in": "query",
+                        "description": "if old_passport_is_active == 1 than required this parameter",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "alireza"
+                    },
+                    {
+                        "name": "old_passport_last_name",
+                        "in": "query",
+                        "description": "if old_passport_is_active == 1 than required this parameter",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "salehi"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "update is successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user/badge": {
+            "get": {
+                "tags": [
+                    "user",
+                    "all"
+                ],
+                "summary": "show count new_bell,new_chat,address,notes,apply",
+                "description": "in detfault request return count badge for all apply_id",
+                "operationId": "192c98b93137ab3b291534541123c00c",
+                "parameters": [
+                    {
+                        "name": "apply_id",
+                        "in": "query",
+                        "description": "این  پارامتر زمانی که بخواهیم تعداد آیتم های یک پروند را بگیریم اجباری است",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "show badges",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user/family": {
+            "get": {
+                "tags": [
+                    "user",
+                    "all"
+                ],
+                "summary": "مشاهده اعضای خانواده | View family members",
+                "operationId": "f5066905037ea27ef9a19372b1c325a5",
+                "responses": {
+                    "200": {
+                        "description": "List of family members",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user/notify": {
+            "get": {
+                "tags": [
+                    "user",
+                    "all"
+                ],
+                "summary": "get list of all notify | لیست اقساط",
+                "operationId": "1814aea58ea6c7c8793e518b530f3e5d",
+                "responses": {
+                    "200": {
+                        "description": "list notify",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user-medias": {
+            "get": {
+                "tags": [
+                    "user-medias",
+                    "all"
+                ],
+                "summary": "مشاهده لیست فایل های آپلود شده کاربر",
+                "operationId": "432f5644e96577f37a73ef30ed017e31",
+                "parameters": [
+                    {
+                        "name": "apply_id",
+                        "in": "query",
+                        "description": "valid apply_id ",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "list user-medias",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v3/user-medias/{user_media_id}": {
+            "post": {
+                "tags": [
+                    "user-medias",
+                    "all"
+                ],
+                "summary": "آپلود فایل",
+                "operationId": "0f30b0312ae0aa76b379fb2a4abc7db7",
+                "parameters": [
+                    {
+                        "name": "_method",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "PATCH"
+                    },
+                    {
+                        "name": "user_media_id",
+                        "in": "path",
+                        "description": "valid user_media_id in user_medias table for current user",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 11433
+                    },
+                    {
+                        "name": "user_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 2
+                    },
+                    {
+                        "name": "country_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": 29
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "default": "rejected",
+                            "enum": [
+                                "accepted",
+                                "rejected"
+                            ]
+                        }
+                    },
+                    {
+                        "name": "reject_note",
+                        "in": "query",
+                        "description": "required if status == rejected",
+                        "schema": {
+                            "type": "string"
+                        },
+                        "example": "sample content..."
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "properties": {
+                                    "file": {
+                                        "type": "array",
+                                        "items": {
+                                            "type": "string",
+                                            "format": "binary"
+                                        }
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "update citizenship successfully",
+                        "content": {
+                            "application/json": {
+                                "schema": {}
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "دسترسی ندارید"
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "address",
+            "description": "address"
+        },
+        {
+            "name": "all",
+            "description": "all"
+        },
+        {
+            "name": "apply",
+            "description": "apply"
+        },
+        {
+            "name": "apply-summery",
+            "description": "apply-summery"
+        },
+        {
+            "name": "user australian families",
+            "description": "user australian families"
+        },
+        {
+            "name": "bell",
+            "description": "bell"
+        },
+        {
+            "name": "chat",
+            "description": "chat"
+        },
+        {
+            "name": "citizenship",
+            "description": "citizenship"
+        },
+        {
+            "name": "main",
+            "description": "main"
+        },
+        {
+            "name": "educations",
+            "description": "educations"
+        },
+        {
+            "name": "installment",
+            "description": "installment"
+        },
+        {
+            "name": "introduction",
+            "description": "introduction"
+        },
+        {
+            "name": "note",
+            "description": "note"
+        },
+        {
+            "name": "reservation-5x",
+            "description": "reservation-5x"
+        },
+        {
+            "name": "structure",
+            "description": "structure"
+        },
+        {
+            "name": "tickets",
+            "description": "tickets"
+        },
+        {
+            "name": "post",
+            "description": "post"
+        },
+        {
+            "name": "user changes",
+            "description": "user changes"
+        },
+        {
+            "name": "user",
+            "description": "user"
+        },
+        {
+            "name": "user-medias",
+            "description": "user-medias"
+        }
+    ],
+    "components": {
+        "securitySchemes": {
+            "sanctum": {
+                "type": "apiKey",
+                "description": "Enter token in format (Bearer <token>)",
+                "name": "Authorization",
+                "in": "header"
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+.color-third{
+    color: #a84949;
+}
+
+.color-third-light{
+    color: #ce595b;
+}
+
+.bg-color-g-third{
+    background: linear-gradient(to bottom right, #d97274, #a84949);
+}
+
+.bg-g-primary-radial{
+    background: radial-gradient(#3ebfbc 29%, #296e6d 86%);
+}

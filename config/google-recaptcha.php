@@ -1,0 +1,6 @@
+<?php
+
+return [
+  'RECAPTCHA_SITE_KEY' => '6LfVIkoqAAAAAM_PMWm85BMa7EqgZeCsUCjojQ-l',
+  'RECAPTCHA_SECRET_KEY' => '6LfVIkoqAAAAAJgWUb25pfx60by1buDQQGkGe11g'
+];

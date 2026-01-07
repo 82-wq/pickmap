@@ -1,0 +1,193 @@
+/*#region ----------------- Certificate */
+.certificate-wrapper {
+  width: 100%;
+  height: 100%;
+  background-color: white;
+}
+.certificate-content {
+  width: 100%;
+  height: 100%;
+  // display: flex;
+  // align-items: flex-start;
+  // justify-content: center;
+}
+
+.certificate-inner {
+  background-color: $background;
+  width: 210mm;
+  height: 297mm;
+  position: relative;
+  margin: 0 auto;
+  .crt-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 40px 30px 40px;
+    .logo {
+      width: 160px;
+      img {
+        width: 100%;
+      }
+    }
+    .header-date {
+      padding-left: 20px;
+      ul {
+        padding: 0;
+        margin: 0;
+        list-style: none !important;
+        li {
+          font-size: 13px;
+          margin: 5px 0;
+          display: flex;
+        }
+        .name {
+          font-weight: 700;
+          min-width: 55px;
+          text-align: center;
+          background: linear-gradient(90deg, #da5426, #f58233);
+          border-radius: 30px 0 0 30px;
+          color: white;
+        }
+        .desc {
+          font-weight: 600;
+          border-radius: 0 5px 5px 0;
+          background-color: white;
+          border: 1px solid $borderColor;
+          border-left: none;
+          min-width: 80px;
+          text-align: center;
+        }
+        span {
+          padding: 4px;
+          display: inline-block;
+        }
+      }
+      h6 {
+        text-align: center;
+        font-size: 14px;
+        font-weight: 700;
+        color: black;
+      }
+    }
+  }
+  .crt-body {
+    position: relative;
+    padding: 10px 50px 50px 50px;
+  }
+  .description {
+    text-align: left;
+    p {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 0 0;
+      li {
+        font-size: 14px;
+        font-weight: 600;
+      }
+    }
+  }
+  .sign-content {
+    margin-top: 20px;
+    text-align: center;
+    width: 250px;
+    margin-left: auto;
+    p {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    h6 {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .image {
+      width: 250px;
+      margin-top: 20px;
+      img {
+        width: 100%;
+      }
+    }
+  }
+  .address-info {
+    position: absolute;
+    left: 0;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    .address-item {
+      flex: 0 0 33.33%;
+      width: 33.33%;
+      text-align: center;
+      position: relative;
+      &::before {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 20px;
+        background: linear-gradient(
+          180deg,
+          #f7f2f0 0%,
+          $borderColor 50%,
+          #f7f2f0 100%
+        );
+        width: 2px;
+        height: 80px;
+      }
+      &:last-child {
+        &::before {
+          display: none;
+        }
+      }
+      h6 {
+        color: $primary;
+        font-weight: 800;
+      }
+      ul {
+        margin: 0;
+        padding: 0 20px 20px 20px;
+        list-style: none;
+        li {
+          white-space: wrap;
+          font-size: 14px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+.teble-certificate {
+  width: 100%;
+  text-align: center;
+  border: 1px solid $borderColor;
+  thead {
+    background-color: #c3c3c3;
+  }
+  th,
+  td {
+    border: 1px solid #101010;
+    padding: 5px;
+  }
+}
+
+#btn-print {
+  background-color: $primary;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  position: absolute;
+  right: 60px;
+  top: 40px;
+  color: white;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: $bodyFont;
+}
+
+/*#endregion -------------- Certificate */

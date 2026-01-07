@@ -1,0 +1,29 @@
+<?php
+
+namespace App\Http\Requests\Api\Application\V3\Note;
+
+
+use App\Http\Requests\BaseRequest;
+use Illuminate\Validation\Rule;
+
+/**
+ * App\Http\Requests\Api\Customer\LoginRequest
+ *
+ * @property string $mobile
+ * @mixin \Request
+ */
+class IndexRequest extends BaseRequest
+{
+
+    public function rules()
+    {
+        $user_id = auth()->id();
+        $rules['apply_id'] = [
+            'nullable',
+            Rule::exists('applies', 'id')->where(function ($query) use ($user_id) {
+                return $query->where(['user_id' => $user_id]);
+            })
+        ];
+        return $rules;
+    }
+}

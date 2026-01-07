@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+    app:
+        image: php:8.0-fpm
+        container_name: laravel_app
+        restart: unless-stopped
+        working_dir: /var/www
+        volumes:
+            - .:/var/www
+        networks:
+            - laravel
+
+    webserver:
+        image: nginx:alpine
+        container_name: laravel_nginx
+        restart: unless-stopped
+        ports:
+            - "8000:80"
+        volumes:
+            - .:/var/www
+        networks:
+            - laravel
+
+    db:
+        image: mysql:5.7
+        container_name: laravel_mysql
+        restart: unless-stopped
+        environment:
+            MYSQL_ROOT_PASSWORD: root
+            MYSQL_DATABASE: pickmap
+            MYSQL_USER: root
+            MYSQL_PASSWORD:
+        volumes:
+            - db_data:/var/lib/mysql
+        networks:
+            - laravel
+
+volumes:
+    db_data:
+
+networks:
+    laravel:

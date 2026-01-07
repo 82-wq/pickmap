@@ -1,0 +1,4 @@
+<?php
+return [
+  'VISAPICK_HASH_SECRET_KEY' => env('VISAPIK_HASH_SECRET_KEY','7f38d9f4df88be71d8cbda940c78cc08578a37f29e20b706b9b221fe49ad8219')
+];
